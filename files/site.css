@@ -1,0 +1,13 @@
+/* Independent gallery viewer; the page layout remains in main_style.css. */
+.site-lightbox {position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:40px 48px;background:transparent;border:0;color:white;overflow:hidden}
+.site-lightbox[open]{display:flex;align-items:center;justify-content:center}
+.site-lightbox::backdrop{background:rgba(0,0,0,.82)}
+.site-lightbox figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.site-lightbox img{display:block;max-width:100%;max-height:calc(100vh - 105px);max-height:calc(100dvh - 105px);object-fit:contain;background:white}
+.site-lightbox figcaption{font-size:14px;line-height:20px;text-align:center;margin-top:8px;color:white}
+.site-lightbox button{position:absolute;background:transparent;color:white;border:0;font:32px/1 sans-serif;cursor:pointer;padding:12px;z-index:1}
+.site-lightbox button:focus-visible{outline:2px solid white}
+.site-lightbox .close{top:8px;right:9px}
+.site-lightbox .previous{left:0;top:50%;transform:translateY(-50%)}
+.site-lightbox .next{right:0;top:50%;transform:translateY(-50%)}
+@media (max-width:767px){.site-lightbox{padding:42px 32px}.site-lightbox button{padding:7px}.site-lightbox img{max-height:calc(100dvh - 100px)}}
