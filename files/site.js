@@ -64,3 +64,31 @@
   viewer.addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-startX;if(Math.abs(delta)>50)show(index+(delta<0?1:-1));},{passive:true});
   viewer.addEventListener('close',()=>{body.style.overflow='';trigger?.focus();});
 })();
+
+// Cloudflare Web Analytics
+(() => {
+  if (location.hostname !== 'www.oujiunyou.com') return;
+  const key = 'oujiunyou.analytics.exclude';
+  const url = new URL(location.href);
+  const preference = url.searchParams.get('exclude');
+  let excluded;
+  try {
+    if (preference === '1') localStorage.setItem(key, '1');
+    if (preference === '0') localStorage.removeItem(key);
+    excluded = localStorage.getItem(key) === '1';
+  } catch {
+    return;
+  }
+  if (preference === '1' || preference === '0') {
+    url.searchParams.delete('exclude');
+    history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+  }
+  if (excluded) return;
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', JSON.stringify({
+    token: '1146ff2115824b679e52b41efed71507'
+  }));
+  document.body.appendChild(beacon);
+})();
